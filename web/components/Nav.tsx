@@ -12,7 +12,7 @@ type NavItem = { href: string; label: string; blurb: string; icon: IconName };
 const ITEMS: NavItem[] = [
   { href: "/runs/", label: "runs", blurb: "committed bundles, verdict by verdict", icon: "runs" },
   { href: "/compare/", label: "compare", blurb: "two runs, aligned by pre-assigned id", icon: "compare" },
-  { href: "/blog/", label: "notes", blurb: "twelve pieces, each with its sources", icon: "book" },
+  { href: "/blog/", label: "notes", blurb: "longer write-ups, each with its sources", icon: "book" },
   { href: "/method/", label: "method", blurb: "the gap, the six pillars, the rules", icon: "method" },
   { href: "/format/", label: "format", blurb: "the bundle schema, v1 and v1.1", icon: "format" },
   { href: "/matrix/", label: "matrix", blurb: "failure modes for decision-time evidence", icon: "matrix" },

@@ -26,7 +26,7 @@ export default function NotFound() {
             <Icon name="runs" size={15} /> the runs
           </Link>
           <Link className="btn" href="/blog/">
-            <Icon name="book" size={15} /> twelve notes
+            <Icon name="book" size={15} /> notes
           </Link>
           <Link className="btn btn-ghost" href="/">
             the landing page <Icon name="arrow" size={13} />
