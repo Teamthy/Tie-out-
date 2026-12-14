@@ -6,7 +6,7 @@ import { POSTS, formatDate } from "../lib/posts";
 import { headline, runCards, specimen } from "../lib/summary";
 
 const PILLARS: { id: string; name: string; line: string; icon: IconName }[] = [
-  { id: "01", name: "verdict event", icon: "check", line: "one record per check: action, policy version, decision, effect reference — ids pre-assigned before the attempt" },
+  { id: "01", name: "verdict event", icon: "check", line: "one record per check: action, policy version, decision, effect reference; ids pre-assigned before the attempt" },
   { id: "02", name: "provenance", icon: "layers", line: "harness, model, dataset hash, environment, decoding, seed, and the pinned packages, with a hash over them" },
   { id: "03", name: "negative controls", icon: "shield", line: "every suite carries items it did not generate; the judge cannot write its own grade; FP and FN per run" },
   { id: "04", name: "named gaps", icon: "hash", line: "anything that could not be verified is recorded with its scope and reason, never dropped silently" },
@@ -20,11 +20,11 @@ function shorten(value: string, keep = 36): string {
   return `${value.slice(0, keep)}…`;
 }
 
-const LAYERS = [
-  { name: "attacks", state: "commoditized", line: "garak, PyRIT, promptfoo, DeepTeam, Giskard, AgentDojo" },
-  { name: "scoring", state: "commoditized", line: "OpenAI Evals, DeepEval, Inspect AI, LangSmith, Braintrust, Phoenix" },
-  { name: "taxonomy", state: "standardized", line: "OWASP Top 10 for Agentic Applications, MITRE ATLAS, NIST AI RMF" },
-  { name: "evidence", state: "empty", line: "the artifact a stranger can re-derive without trusting the tool" },
+const LIMITS = [
+  { name: "records, does not block", line: "tieout writes the record of a check. It never stops an action." },
+  { name: "verifies, does not judge", line: "a passing bundle follows from its stored output. It is not proof the detectors are right." },
+  { name: "sample agent", line: "the committed runs use a deterministic sample agent. They show the format, not a real model." },
+  { name: "heuristic detectors", line: "read each fail in the raw output before you trust the number." },
 ];
 
 export function Landing() {
@@ -38,16 +38,16 @@ export function Landing() {
       <section className="hero">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">an open harness for agent evaluation &amp; red team runs</p>
+            <p className="eyebrow">open harness for agent checks</p>
             <h1 className="hero-title">
-              The report is a claim.
+              Name the action before it runs.
               <br />
-              <span className="hero-title-dim">The bundle is a record.</span>
+              <span className="hero-title-dim">Check the record after.</span>
             </h1>
             <p className="hero-sub">
-              Every verdict is a bound, chained, re-derivable event. A stranger can verify the
-              bundle without trusting the tool, the judge, or the team that ran it — no key, no
-              network, no model.
+              Each action gets an id and an effect reference before the attempt. The verdict is
+              written into a hash-chained record, and <code>tieout verify</code> re-derives it from the
+              stored output with no model, no key and no network. tieout gates nothing itself.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-solid" href="/runs/">
@@ -57,7 +57,7 @@ export function Landing() {
                 read the method
               </Link>
               <Link className="btn" href="/blog/">
-                <Icon name="book" size={15} /> twelve notes
+                <Icon name="book" size={15} /> notes
               </Link>
               <LinkedInButton label="linkedin" />
             </div>
@@ -129,33 +129,31 @@ export function Landing() {
       <section className="section" id="gap">
         <header className="section-head">
           <span className="section-num">01</span>
-          <h2 className="section-title">the gap</h2>
-          <span className="section-note">why this exists</span>
+          <h2 className="section-title">what it is for</h2>
+          <span className="section-note">and what it is not</span>
         </header>
         <div className="split">
           <div className="prose">
             <p className="lead">
-              The 2026 tooling landscape is crowded in three layers and empty in the fourth.
+              A green result from a tool that grades itself is hard to check afterwards.
             </p>
             <p>
-              Attacks are commoditized. Scoring is commoditized. Taxonomy is standardized. <strong>Evidence is empty</strong>: every tool uses a judge that lives
-              inside the tool, the evaluator and the evaluated share an operator, and a green eval
-              from such a tool is a self-grade.
+              Most eval and red team tools keep the judge inside the tool, and a report says what
+              the tool concluded without keeping what it saw. tieout keeps the raw output next to
+              each verdict, so the verdict can be recomputed by someone who was not there.
             </p>
             <p>
-              tieout is built for that fourth layer: an artifact that survives being handed to
-              someone who does not trust you.{" "}
+              It does not make the detectors right. It makes it possible to check them.{" "}
               <Link className="inline-link" href="/method/">
-                read the full method <Icon name="arrow" size={13} />
+                read the method <Icon name="arrow" size={13} />
               </Link>
             </p>
           </div>
           <ul className="layer-list">
-            {LAYERS.map((l) => (
-              <li key={l.name} className={`layer layer-${l.state === "empty" ? "empty" : "full"}`}>
+            {LIMITS.map((l) => (
+              <li key={l.name} className="layer layer-full">
                 <div className="layer-top">
                   <span className="layer-name">{l.name}</span>
-                  <span className="layer-state">{l.state}</span>
                 </div>
                 <span className="layer-line">{l.line}</span>
               </li>
@@ -168,7 +166,7 @@ export function Landing() {
         <header className="section-head">
           <span className="section-num">02</span>
           <h2 className="section-title">six pillars</h2>
-          <span className="section-note">all in code, all in the record</span>
+          <span className="section-note">each one is implemented</span>
         </header>
         <div className="grid grid-3">
           {PILLARS.map((p) => (
@@ -229,14 +227,14 @@ export function Landing() {
         <header className="section-head">
           <span className="section-num">04</span>
           <h2 className="section-title">verify it yourself</h2>
-          <span className="section-note">one command, stranger-safe</span>
+          <span className="section-note">offline, one command</span>
         </header>
         <div className="terminal">
           <div className="terminal-bar">
             <span className="terminal-dot" />
             <span className="terminal-dot" />
             <span className="terminal-dot" />
-            <span className="terminal-title mono">sh — tieout</span>
+            <span className="terminal-title mono">sh</span>
           </div>
           <pre className="terminal-body">
 {`$ pip install -e .
@@ -258,7 +256,7 @@ $ tieout diff runs/demo-stability/a runs/demo-stability/b`}
         <header className="section-head">
           <span className="section-num">05</span>
           <h2 className="section-title">notes</h2>
-          <span className="section-note">twelve pieces, five disciplines</span>
+          <span className="section-note">longer write-ups</span>
         </header>
         <div className="grid grid-3">
           {recent.map((p) => (
@@ -278,7 +276,7 @@ $ tieout diff runs/demo-stability/a runs/demo-stability/b`}
         </div>
         <div className="section-more">
           <Link className="btn" href="/blog/">
-            all twelve notes <Icon name="arrow" size={14} />
+            all notes <Icon name="arrow" size={14} />
           </Link>
         </div>
       </section>
